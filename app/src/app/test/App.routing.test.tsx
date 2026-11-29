@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, configure, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

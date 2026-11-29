@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { beforeEach, describe, expect, it } from "vitest";
 import { waitFor } from "@testing-library/react";
 import { goBack, navigate, parsePath, pathFor, productPath, withQuery } from "../router";

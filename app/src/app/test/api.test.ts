@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AUTH_REFRESH_KEY, AUTH_TOKEN_KEY, createVenta, fetchCategories, fetchCurrentUser, getGuestId, login, TOKEN_REFRESHED_EVENT, UNAUTHORIZED_EVENT } from "../api";
 

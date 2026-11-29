@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MyAccountScreen } from "../../screens/MyAccountScreen";

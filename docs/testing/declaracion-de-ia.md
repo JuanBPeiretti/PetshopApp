@@ -32,3 +32,8 @@ Toda salida de IA se acepta solo con una prueba ejecutada que la respalde.
 
 ## 8.3 Funcionalidad de IA del sistema
 Salchi Bot **no usa un modelo de lenguaje**: es determinista (`ChatAdvisor` y `FaqMatcher`, ver el código y la Javadoc), funciona sin conexión y sin claves. Por eso no aplican la inyección de prompt ni la fuga de datos de un modelo. Sus reglas están cubiertas por pruebas unitarias y por el E2E de preguntas frecuentes.
+## 8.4 Revisión y firma de pruebas
+| Área | Suites revisadas y ejecutadas | Responsable (firma en Git) |
+| --- | --- | --- |
+| Frontend (unitarias y componentes) | `app/src/app/test/**` (23 archivos: routing, validaciones de checkout, pantallas de tienda, carrito, ruleta, Salchi Bot y admin) | Marco Gillone |
+| End-to-End, responsive y accesibilidad | `app/src/app/e2e/**` (4 specs: compra, administración/ayuda, responsive + axe-core WCAG 2.2 AA y CSP en navegador) | Marco Gillone |

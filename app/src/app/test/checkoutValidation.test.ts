@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { describe, expect, it } from "vitest";
 import {
   validateAddress,

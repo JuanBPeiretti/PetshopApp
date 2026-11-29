@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Marco Gillone (UX/UI y Frontend) */
 import { expect, test } from "@playwright/test";
 import { addFirstProductToCart, CUSTOMER, emptyCart, fillCheckout, login } from "./helpers";
 
