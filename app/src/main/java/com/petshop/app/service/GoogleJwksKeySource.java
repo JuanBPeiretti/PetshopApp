@@ -34,7 +34,6 @@ public class GoogleJwksKeySource implements GoogleTokenVerifier.KeySource {
 
     private final String certsUrl;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-    private final ObjectMapper mapper = new ObjectMapper();
 
     private Map<String, PublicKey> keys = Map.of();
     private long loadedAtMs;

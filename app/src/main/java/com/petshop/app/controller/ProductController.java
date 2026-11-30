@@ -1,7 +1,6 @@
 package com.petshop.app.controller;
 
 import com.petshop.app.model.Product;
-import com.petshop.app.model.ProductVariant;
 import com.petshop.app.repository.ProductRepository;
 import com.petshop.app.repository.ProductVariantRepository;
 import com.petshop.app.service.AdminGuard;

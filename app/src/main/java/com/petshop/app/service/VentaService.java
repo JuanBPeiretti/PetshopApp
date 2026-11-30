@@ -9,7 +9,6 @@ import com.petshop.app.model.Coupon;
 import com.petshop.app.model.IdempotencyRecord;
 import com.petshop.app.model.Order;
 import com.petshop.app.model.Product;
-import com.petshop.app.model.ProductVariant;
 import com.petshop.app.payment.AuthResult;
 import com.petshop.app.payment.GatewayFaultException;
 import com.petshop.app.payment.PaymentGateway;

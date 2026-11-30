@@ -1,7 +1,5 @@
 package com.petshop.app.controller;
 
-import com.petshop.app.model.Product;
-import com.petshop.app.model.ProductVariant;
 import com.petshop.app.model.Return;
 import com.petshop.app.repository.OrderRepository;
 import com.petshop.app.repository.ProductRepository;
@@ -13,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 import com.petshop.app.config.AdminOnly;
 import io.swagger.v3.oas.annotations.media.ArraySchema;

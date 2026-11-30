@@ -1,23 +1,17 @@
 package com.petshop.app.controller;
 
 import com.petshop.app.model.CartItem;
-import com.petshop.app.model.Coupon;
-import com.petshop.app.model.Order;
 import com.petshop.app.model.Product;
 import com.petshop.app.model.ProductVariant;
 import com.petshop.app.repository.CartItemRepository;
-import com.petshop.app.repository.CouponRepository;
-import com.petshop.app.repository.OrderRepository;
 import com.petshop.app.repository.ProductRepository;
 import com.petshop.app.repository.ProductVariantRepository;
 import com.petshop.app.service.InMemoryStore;
 import com.petshop.app.service.JwtUtil;
 import com.petshop.app.service.Pricing;
-import com.petshop.app.service.NotificationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -33,28 +27,20 @@ public class CartController {
 
     private static final String GUEST_PREFIX = "guest:";
     private static final String GUEST_FALLBACK = "guest:unknown";
-    private static final double SHIPPING_COST = 1500.0;
 
     private final InMemoryStore store;
     private final ProductRepository productRepository;
     private final ProductVariantRepository variantRepository;
     private final CartItemRepository cartItemRepository;
-    private final OrderRepository orderRepository;
-    private final CouponRepository couponRepository;
     private final JwtUtil jwtUtil;
-    private final NotificationService notificationService;
 
     public CartController(InMemoryStore store, ProductRepository productRepository, CartItemRepository cartItemRepository,
-                           OrderRepository orderRepository, JwtUtil jwtUtil, NotificationService notificationService,
-                           ProductVariantRepository variantRepository, CouponRepository couponRepository) {
+                           JwtUtil jwtUtil, ProductVariantRepository variantRepository) {
         this.store = store;
         this.productRepository = productRepository;
         this.cartItemRepository = cartItemRepository;
-        this.orderRepository = orderRepository;
         this.jwtUtil = jwtUtil;
-        this.notificationService = notificationService;
         this.variantRepository = variantRepository;
-        this.couponRepository = couponRepository;
     }
 
     private int availableStock(Product product, Long variantId) {

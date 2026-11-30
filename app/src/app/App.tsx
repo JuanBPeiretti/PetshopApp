@@ -36,7 +36,6 @@ import {
   fetchFaq,
   fetchProduct,
   fetchCategories,
-  fetchCurrentUser,
   fetchProducts,
   fetchRoulette,
   fetchSiteSettings,

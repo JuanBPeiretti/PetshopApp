@@ -4,13 +4,10 @@ package com.petshop.app.controller;
 import com.petshop.app.model.CartItem;
 import com.petshop.app.model.Product;
 import com.petshop.app.repository.CartItemRepository;
-import com.petshop.app.repository.CouponRepository;
-import com.petshop.app.repository.OrderRepository;
 import com.petshop.app.repository.ProductRepository;
 import com.petshop.app.repository.ProductVariantRepository;
 import com.petshop.app.service.InMemoryStore;
 import com.petshop.app.service.JwtUtil;
-import com.petshop.app.service.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
@@ -38,9 +35,8 @@ class CartPricingTest {
         ProductRepository products = mock(ProductRepository.class);
         when(products.findById("p2")).thenReturn(Optional.of(ball));
         store = new InMemoryStore();
-        controller = new CartController(store, products, mock(CartItemRepository.class), mock(OrderRepository.class),
-                new JwtUtil("test-secret-test-secret-test-secret-test-secret", 60_000), mock(NotificationService.class),
-                mock(ProductVariantRepository.class), mock(CouponRepository.class));
+        controller = new CartController(store, products, mock(CartItemRepository.class),
+                new JwtUtil("test-secret-test-secret-test-secret-test-secret", 60_000), mock(ProductVariantRepository.class));
     }
 
     private CartItem requested(double clientPrice) {
