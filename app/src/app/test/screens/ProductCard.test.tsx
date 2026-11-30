@@ -122,4 +122,28 @@ describe("ProductGridSkeleton", () => {
     expect(screen.getByText("Cargando productos...")).toBeInTheDocument();
     expect(document.querySelectorAll(".skeleton-card")).toHaveLength(3);
   });
+  it("shows the exact savings amount when the product has a promotional or higher old price", () => {
+      const { rerender } = renderCard({ ...BASE, precioPromocional: 800 });
+
+      expect(screen.getByText(/Ahorrás\s*\$\s*200,00/)).toBeInTheDocument();
+
+      rerender(
+        <ProductCard
+          product={{ ...BASE, oldPrice: 1250 }}
+          isAdmin={false}
+          wishlist={[]}
+          onToggleWishlist={noop}
+          onAddToCart={noop}
+          onOpenProduct={noop}
+        />,
+      );
+
+      expect(screen.getByText(/Ahorrás\s*\$\s*250,00/)).toBeInTheDocument();
+    });
+
+    it("does not show savings when there is no discount", () => {
+      renderCard(BASE);
+
+      expect(screen.queryByText(/Ahorrás/)).not.toBeInTheDocument();
+    });
 });

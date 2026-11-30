@@ -23,6 +23,7 @@ export function ProductCard({ product, isAdmin, wishlist, onToggleWishlist, onAd
   const currentPrice = hasPromo ? (product.precioPromocional as number) : product.price;
   const previousPrice = hasPromo ? product.price : product.oldPrice && product.oldPrice > product.price ? product.oldPrice : null;
   const discount = previousPrice ? Math.round((1 - currentPrice / previousPrice) * 100) : 0;
+  const savings = previousPrice && previousPrice > currentPrice ? previousPrice - currentPrice : 0;
   const soldOut = product.stock <= 0;
   const lowStock = !soldOut && product.stock <= 5;
 
@@ -65,6 +66,7 @@ export function ProductCard({ product, isAdmin, wishlist, onToggleWishlist, onAd
           <strong>{formatMoney(currentPrice)}</strong>
           {previousPrice ? <span>{formatMoney(previousPrice)}</span> : null}
         </div>
+        {savings > 0 ? <span className="savings-note">Ahorrás {formatMoney(savings)}</span> : null}
         {hasPromo && product.tipoPromocion ? <span className="promo-tag">{product.tipoPromocion}</span> : null}
         {!isAdmin ? (
           <button className="primary-btn block" onClick={() => onAddToCart(product)} disabled={soldOut}>

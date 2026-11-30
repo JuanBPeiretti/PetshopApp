@@ -261,6 +261,14 @@ label > span:first-child {
   letter-spacing: 0.01em;
 }
 
+.savings-note {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--success);
+  margin-top: 2px;
+}
+
 .product-badge {
   background: var(--sun-300);
   color: var(--navy-900);
