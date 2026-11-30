@@ -262,15 +262,20 @@ label > span:first-child {
 }
 
 .savings-note {
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #dcfce7;
   color: #14532d;
-  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-top: 4px;
 }
 
 .theme-dark .savings-note {
-  color: #86efac;
+  background: #14532d;
+  color: #dcfce7;
 }
 
 .product-badge {
