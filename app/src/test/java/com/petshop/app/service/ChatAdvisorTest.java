@@ -259,6 +259,16 @@ class ChatAdvisorTest {
     }
 
     @Test
+    void budgetIsRespectedWithAndWithoutTheCurrencySign() {
+        for (String phrase : List.of("hasta 1000", "hasta $1000", "hasta $ 1000", "menos de $1000", "$ 1000", "1000 pesos")) {
+            List<String> found = ids("un juguete para mi perro, " + phrase);
+
+            assertThat(found).as(phrase).isNotEmpty();
+            assertThat(catalog.stream().filter(p -> found.contains(p.id))).as(phrase).allMatch(p -> p.price <= 1000);
+        }
+    }
+
+    @Test
     void withoutFrequentQuestionsTheBotDoesNotInventStoreAnswers() {
         ChatAdvisor bare = new ChatAdvisor(catalog);
 

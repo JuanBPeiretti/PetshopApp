@@ -8,7 +8,8 @@ preguntas frecuentes y Salchi Bot (asistente de recomendaciones).
 
 ## Levantar todo con un solo comando (Docker)
 
-Necesitás [Docker](https://docs.docker.com/get-docker/) con Compose. Desde la raíz del repositorio:
+Necesitás [Docker](https://docs.docker.com/get-docker/) con Compose. En Windows o Mac, abrí **Docker Desktop** y esperá a que
+arranque. Los puertos **5173** y **8080** tienen que estar libres. Desde la raíz del repositorio:
 
 ```bash
 docker compose up --build
@@ -28,6 +29,8 @@ la tienda. Los datos de ejemplo y los usuarios de desarrollo se cargan solos (ve
 las sesiones sobrevivan a un reinicio, y `DB_PASSWORD` para cambiar la contraseña de la base.
 
 ## Cómo levantarlo en local, sin Docker
+
+Necesitás **Java 21 o superior** (con `JAVA_HOME` apuntando a él), **Node 22 o superior** y MySQL.
 
 1. **Base de datos.** Necesitás MySQL en `localhost:3306`. El script `setup-petshop-db.sql` crea la base y el usuario de desarrollo.
 2. **Backend** (puerto 8080), desde `app/`:

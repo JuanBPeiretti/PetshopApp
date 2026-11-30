@@ -470,7 +470,7 @@ function App() {
     try {
       const variantLabel = variant
         ? [variant.talle ? `Talle ${variant.talle}` : null, variant.color].filter(Boolean).join(" / ")
-        : product.categoryId || product.brand;
+        : product.categoryId || product.brand || "";
       const nextItem: CartItem = {
         productId: product.id,
         name: product.name,

@@ -32,6 +32,30 @@ function renderCard(product: Product, overrides: Partial<Parameters<typeof Produ
 }
 
 describe("ProductCard", () => {
+  it("opens the product from the photo with mouse and keyboard, and the heart does not open it", async () => {
+    const user = userEvent.setup();
+    const onOpenProduct = vi.fn();
+    const onToggleWishlist = vi.fn();
+    renderCard(BASE, { onOpenProduct, onToggleWishlist });
+
+    const photo = screen.getByRole("button", { name: "Croquetas" });
+    await user.click(photo);
+    photo.focus();
+    await user.keyboard("{Enter}");
+    expect(onOpenProduct).toHaveBeenCalledTimes(2);
+    expect(onOpenProduct).toHaveBeenCalledWith("p1");
+
+    await user.click(screen.getByRole("button", { name: "Agregar a favoritos" }));
+    expect(onToggleWishlist).toHaveBeenCalledWith("p1");
+    expect(onOpenProduct).toHaveBeenCalledTimes(2);
+  });
+
+  it("renders a product without brand", () => {
+    renderCard({ ...BASE, brand: null });
+
+    expect(screen.getByRole("heading", { name: "Croquetas" })).toBeInTheDocument();
+  });
+
   it("charges and shows the promotional price, with the regular price crossed out and the discount", () => {
     renderCard({ ...BASE, precioPromocional: 800, tipoPromocion: "20% OFF" });
 

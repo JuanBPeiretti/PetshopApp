@@ -49,6 +49,17 @@ describe("DailyRoulette", () => {
     expect(screen.getByRole("button", { name: "¡Girar!" })).toBeEnabled();
   });
 
+  it("closes from the backdrop but not from inside the dialog", async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const { onClose } = setup(FRESH);
+
+    await user.click(screen.getByText("Girá y ganá 10% OFF"));
+    expect(onClose).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Cerrar la ruleta" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it("asks the server for the result, spins to that segment and then announces the prize", async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     mockedSpin.mockResolvedValue(WON);

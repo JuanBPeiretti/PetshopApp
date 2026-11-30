@@ -12,6 +12,7 @@ public class Product {
     @Id
     public String id;
     public String name;
+    @io.swagger.v3.oas.annotations.media.Schema(nullable = true)
     public String brand;
     public double price;
     @io.swagger.v3.oas.annotations.media.Schema(nullable = true)

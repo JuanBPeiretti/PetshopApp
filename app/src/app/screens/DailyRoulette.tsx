@@ -72,8 +72,10 @@ export function DailyRoulette({ state: initialState, token, onSpun, onClose, onG
   const won = state.categoryId ? state.categories.find((c) => c.id === state.categoryId) : null;
 
   return (
-    <div className="roulette-backdrop" onClick={onClose}>
-      <section className="roulette-modal" role="dialog" aria-label="Descuento del día" onClick={(event) => event.stopPropagation()}>
+    <div className="roulette-backdrop">
+      {/* Fondo: cierra con un clic. Con teclado se cierra con Escape o con la ✕, por eso no entra en el orden de Tab. */}
+      <button type="button" className="roulette-dismiss" onClick={onClose} aria-label="Cerrar la ruleta" tabIndex={-1} />
+      <section className="roulette-modal" role="dialog" aria-label="Descuento del día">
         <button className="roulette-close" onClick={onClose} aria-label="Cerrar">
           ✕
         </button>

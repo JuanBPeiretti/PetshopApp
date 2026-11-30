@@ -119,7 +119,7 @@ public class ChatAdvisor {
         CATEGORY_HINTS.put(stem("comida"), "alimentos");
     }
 
-    private static final Pattern BUDGET = Pattern.compile("(?:menos de|hasta|maximo|no mas de|por debajo de|tope|presupuesto de|gasto)\\s*\\$?\\s*(\\d{3,6})|\\$\\s*(\\d{3,6})|(\\d{3,6})\\s*(?:pesos|\\$)");
+    private static final Pattern BUDGET = Pattern.compile("(?:menos de|hasta|maximo|no mas de|por debajo de|tope|presupuesto de|gasto)\\s*(?:\\$\\s*)?(\\d{3,6})|\\$\\s*(\\d{3,6})|(\\d{3,6})\\s*(?:pesos|\\$)");
 
     private final List<Product> catalog;
     private final FaqMatcher faq;
