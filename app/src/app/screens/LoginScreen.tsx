@@ -68,8 +68,8 @@ export function LoginScreen({ mode, error, loading, onSubmit, onToggleMode, extr
     setRecoverLoading(true);
     try {
       const result = await recoverPassword(recoverEmail);
-      // El código nunca viaja en la respuesta: llega por email. En desarrollo no hay servidor de correo y queda en outbox/.
-      const devHint = import.meta.env.DEV ? " (Entorno de desarrollo: el mensaje simulado queda en la carpeta outbox/ del backend.)" : "";
+      // El código nunca viaja en la respuesta: llega por email. Sin credenciales de correo, queda en outbox/.
+      const devHint = import.meta.env.DEV ? " (Entorno de desarrollo: si el correo no está configurado, el mensaje queda en la carpeta outbox/ del backend.)" : "";
       setRecoverMessage(`${result.message} El código vence en ${result.expiresInMinutes} minutos.${devHint}`);
       setRecoverMode("reset");
     } catch (err) {

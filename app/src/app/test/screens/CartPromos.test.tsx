@@ -4,7 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CartScreen } from "../../screens/CartScreen";
 import { CartPromosSettings } from "../../screens/CartPromosSettings";
-import { fetchProducts, fetchShippingQuote, updateCartPromos } from "../../api";
+import { fetchProducts, updateCartPromos } from "../../api";
 import type { CartItem, CartPromos, Product } from "../../types";
 import { NO_CART_PROMOS } from "../../types";
 

@@ -3,33 +3,25 @@ package com.petshop.app;
 
 import com.petshop.app.controller.CartController;
 import com.petshop.app.model.CartItem;
-import com.petshop.app.model.Coupon;
 import com.petshop.app.model.Product;
 import com.petshop.app.model.ProductVariant;
-import com.petshop.app.model.Order;
 import com.petshop.app.repository.CartItemRepository;
-import com.petshop.app.repository.CouponRepository;
-import com.petshop.app.repository.OrderRepository;
 import com.petshop.app.repository.ProductRepository;
 import com.petshop.app.repository.ProductVariantRepository;
 import com.petshop.app.service.InMemoryStore;
 import com.petshop.app.service.JwtUtil;
-import com.petshop.app.service.NotificationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class AppApplicationTests {
@@ -40,12 +32,8 @@ class AppApplicationTests {
     private ProductRepository productRepository;
     private CartItemRepository cartItemRepository;
     private List<CartItem> persistedCart;
-    private OrderRepository orderRepository;
-    private List<Order> savedOrders;
     private JwtUtil jwtUtil;
-    private NotificationService notificationService;
     private ProductVariantRepository variantRepository;
-    private CouponRepository couponRepository;
     private CartController cartController;
 
     @BeforeEach
@@ -74,18 +62,9 @@ class AppApplicationTests {
             return null;
         }).when(cartItemRepository).delete(any(CartItem.class));
 
-        savedOrders = new ArrayList<>();
-        orderRepository = mock(OrderRepository.class);
-        when(orderRepository.save(any(Order.class))).thenAnswer(inv -> {
-            Order saved = inv.getArgument(0);
-            savedOrders.add(saved);
-            return saved;
-        });
 
-        notificationService = mock(NotificationService.class);
         variantRepository = mock(ProductVariantRepository.class);
-        couponRepository = mock(CouponRepository.class);
-        cartController = new CartController(store, productRepository, cartItemRepository, orderRepository, jwtUtil, notificationService, variantRepository, couponRepository);
+        cartController = new CartController(store, productRepository, cartItemRepository, jwtUtil, variantRepository);
     }
 
     @Test

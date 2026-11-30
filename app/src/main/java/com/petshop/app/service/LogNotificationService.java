@@ -2,8 +2,6 @@ package com.petshop.app.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -16,16 +14,15 @@ import java.util.UUID;
 /**
  * Canal de notificaciones simulado: no hay servidor de correo, así que los avisos se registran con el email enmascarado
  * y los mensajes con secretos se guardan como archivos en una "casilla" local (outbox), que hace de bandeja de entrada.
- * En producción esto se reemplaza por un envío SMTP real.
+ * Se usa si no hay credenciales de correo; con ellas, MailConfig elige {@link SmtpNotificationService}.
  */
-@Component
 public class LogNotificationService implements NotificationService {
 
     private static final Logger LOG = LoggerFactory.getLogger("notificationLogger");
 
     private final Path outboxDir;
 
-    public LogNotificationService(@Value("${petshop.mail.outbox-dir:outbox}") String outboxDir) {
+    public LogNotificationService(String outboxDir) {
         this.outboxDir = Path.of(outboxDir);
     }
 

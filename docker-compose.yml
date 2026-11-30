@@ -35,7 +35,9 @@ services:
       DB_USERNAME: petshop
       DB_PASSWORD: ${DB_PASSWORD:-petshop123}
       CORS_ALLOWED_ORIGINS: http://localhost:5173
-      FRONTEND_URL: http://localhost:5173
+      # A donde MercadoPago devuelve al cliente. Solo vuelve solo (sin tocar "Volver al sitio") a una dirección https: por eso
+      # en local apunta al servicio retorno-pago. En un servidor público, la dirección https de la tienda.
+      FRONTEND_URL: ${FRONTEND_URL:-https://localhost:5443}
       # JWT_SECRET sin definir: el backend genera una al azar en cada arranque (las sesiones no sobreviven a un reinicio).
       # Para fijarla, definí la variable JWT_SECRET (32 caracteres o más) al ejecutar docker compose up.
       JWT_SECRET: ${JWT_SECRET:-}
@@ -45,6 +47,13 @@ services:
       MP_PENDING_EXPIRY_MINUTES: ${MP_PENDING_EXPIRY_MINUTES:-30}
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
       SIMULATED_PAYMENTS: ${SIMULATED_PAYMENTS:-true}
+      # Emails (código para recuperar la contraseña): sin usuario y clave no se envían. Van en el .env, igual que el token.
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
       ARTEMIS_PERSISTENT: "true"
     volumes:
       # Los mensajes del broker en cola sobreviven a un reinicio del backend
@@ -73,6 +82,32 @@ services:
     ports:
       - "5173:8080"
 
+  # Retorno de MercadoPago en local: recibe por https (certificado propio) y reenvía a la tienda, donde está la sesión.
+  # La primera vez hay que abrir https://localhost:5443 y aceptar el certificado.
+  retorno-pago:
+    image: caddy:2-alpine
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy-data:/data
+    ports:
+      - "127.0.0.1:5443:5443"
+
+configs:
+  caddyfile:
+    content: |
+      {
+        admin off
+        auto_https disable_redirects
+        skip_install_trust
+      }
+      https://localhost:5443 {
+        tls internal
+        redir http://localhost:5173{uri} 302
+      }
+
 volumes:
   mysql-data:
   artemis-data:
+  caddy-data:

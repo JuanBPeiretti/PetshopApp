@@ -43,6 +43,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
@@ -88,6 +89,8 @@ class SensitiveDataTest {
         });
         doAnswer(inv -> resetTokens.remove(inv.<ResetToken>getArgument(0).token)).when(resetRepository).delete(any(ResetToken.class));
         when(resetRepository.findById(anyString())).thenAnswer(inv -> Optional.ofNullable(resetTokens.get(inv.<String>getArgument(0))));
+        when(resetRepository.existsByEmailAndExpiryEpochMillisGreaterThan(anyString(), anyLong())).thenAnswer(inv ->
+                resetTokens.values().stream().anyMatch(t -> t.email.equals(inv.getArgument(0)) && t.expiryEpochMillis > inv.<Long>getArgument(1)));
         RefreshTokenService refreshTokens = mock(RefreshTokenService.class);
         when(refreshTokens.issue(anyString())).thenAnswer(inv -> TokenHasher.newToken());
 
@@ -189,6 +192,19 @@ class SensitiveDataTest {
         assertThat(auth.reset(Map.of("token", code, "password", NEW_PASSWORD)).getStatusCode().value()).isEqualTo(200);
         assertThat(resetTokens).isEmpty();
         assertThat(auth.reset(Map.of("token", code, "password", NEW_PASSWORD)).getStatusCode().value()).isEqualTo(400);
+    }
+
+    @Test
+    void askingAgainWithinAMinuteDoesNotSendAnotherCode() throws Exception {
+        users.put("ficticio@example.test", new User("u-1", "ficticio@example.test", "hash", "Ficticio"));
+
+        ResponseEntity<?> first = auth.recover(Map.of("email", "ficticio@example.test"));
+        ResponseEntity<?> second = auth.recover(Map.of("email", "ficticio@example.test"));
+
+        assertThat(body(second)).isEqualTo(body(first));
+        try (Stream<Path> files = Files.list(outbox)) {
+            assertThat(files.count()).isEqualTo(1);
+        }
     }
 
     @Test
