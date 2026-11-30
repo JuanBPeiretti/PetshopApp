@@ -39,6 +39,12 @@ services:
       # JWT_SECRET sin definir: el backend genera una al azar en cada arranque (las sesiones no sobreviven a un reinicio).
       # Para fijarla, definí la variable JWT_SECRET (32 caracteres o más) al ejecutar docker compose up.
       JWT_SECRET: ${JWT_SECRET:-}
+      # MercadoPago: sin MP_ACCESS_TOKEN no se ofrece como medio de pago. Es secreto: definilo en un archivo .env al lado
+      # de este (no se sube al repositorio), nunca acá.
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
+      MP_PENDING_EXPIRY_MINUTES: ${MP_PENDING_EXPIRY_MINUTES:-30}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-}
+      SIMULATED_PAYMENTS: ${SIMULATED_PAYMENTS:-true}
       ARTEMIS_PERSISTENT: "true"
     volumes:
       # Los mensajes del broker en cola sobreviven a un reinicio del backend
