@@ -31,4 +31,23 @@ class PricingTest {
         assertThat(Pricing.effectivePrice(product(499, 499.0))).isEqualTo(499.0);
         assertThat(Pricing.effectivePrice(product(499, 800.0))).isEqualTo(499.0); // una "promo" más cara no es promo
     }
+
+    @Test
+    void promotionalPriceWithDecimalsAndMinimalDiscountIsValid() {
+        assertThat(Pricing.effectivePrice(product(100.0, 99.99))).isEqualTo(99.99);
+        assertThat(Pricing.effectivePrice(product(250.50, 199.75))).isEqualTo(199.75);
+    }
+
+    @Test
+    void freeProductIgnoresAnyPromotionalPrice() {
+        assertThat(Pricing.effectivePrice(product(0.0, null))).isEqualTo(0.0);
+        assertThat(Pricing.effectivePrice(product(0.0, 0.0))).isEqualTo(0.0);
+        assertThat(Pricing.effectivePrice(product(0.0, -5.0))).isEqualTo(0.0);
+        assertThat(Pricing.effectivePrice(product(0.0, 10.0))).isEqualTo(0.0);
+    }
+
+    @Test
+    void symbolicOneCentPromotionalPriceIsValid() {
+        assertThat(Pricing.effectivePrice(product(499.0, 0.01))).isEqualTo(0.01);
+    }
 }
