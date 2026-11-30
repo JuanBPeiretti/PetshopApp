@@ -1,6 +1,6 @@
 # Registro de defectos
 
-Todos los defectos de esta tabla los encontraron las propias pruebas o la revisión del equipo (no la cátedra) y están **cerrados** con una prueba que los cubre. Los defectos D-18 y D-19 indican su HU (ver la [matriz](matriz-de-trazabilidad.md)); falta vincular el ID de Jira y la HU de los anteriores. Severidad según la sección 9 de la rúbrica.
+Todos los defectos de esta tabla los encontraron las propias pruebas, las herramientas de análisis o la revisión del equipo (no la cátedra) y están **cerrados** con una prueba que los cubre. Los defectos D-18 y D-19 indican su HU (ver la [matriz](matriz-de-trazabilidad.md)); falta vincular el ID del tablero y la HU de los demás. Las severidades de D-20 a D-24 son una propuesta: las confirma el equipo. D-20 a D-22 no tienen una prueba propia: los controlan SonarCloud y las anotaciones del CI. Severidad según la sección 9 de la rúbrica.
 
 | ID | Sev. | Defecto y cómo se reprodujo | Causa raíz | Cierre |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,10 @@ Todos los defectos de esta tabla los encontraron las propias pruebas o la revisi
 | D-17 | Mayor | **Cualquier cambio de estado en el panel de administrador**: `PUT /api/orders/{id}/status` aceptaba cualquier transición (reactivar una venta cancelada, enviar una que nunca se pagó) sin liberar stock ni reembolsar | Ruta histórica que asignaba el texto del estado sin validar; las reglas de transición estaban en `if` sueltos | Patrón State (`EstadoVenta`): toda transición pasa por la máquina y responde 409 si no se permite; el panel solo ofrece las válidas ([ADR 0003](../adr/0003-patron-state-en-la-venta.md)) |
 | D-18 | Menor | **El formulario de compra no validaba el formato** de los datos de envío: aceptaba nombres con números o símbolos, teléfonos como `abc` y direcciones de un carácter; la API solo comprobaba que no estuvieran vacíos (HU-08) | Solo se validaba «campo no vacío» y el código postal | `checkoutValidation.ts` (mensaje bajo cada campo) y `DatosEnvioValidator` en la API (422 `datos-envio-invalidos` antes de tocar el stock); 55 pruebas de frontend, 27 del validador y una de la venta |
 | D-19 | Menor | **El panel de administración mostraba el identificador interno** (un UUID) como «Usuario» en pedidos y devoluciones, que no dice quién compró (HU-20) | La tabla mostraba `userId` | Se muestra el email del comprador (también en el CSV); «Usuario eliminado» si ya no existe |
+| D-20 | Menor (propuesta; Critical en SonarCloud) | `JwtUtil` creaba un `SecureRandom` para usarlo una sola vez (regla S2119, SonarCloud sobre `bba9916`) | El generador no se guardaba ni se reutilizaba | Generador compartido (`fd9a34c`). Confirmar en SonarCloud sobre `main` |
+| D-21 | Menor (propuesta; Critical en SonarCloud) | `BrokerCredentials`: el mismo patrón (S2119) | Igual que D-20 | Generador compartido (`fd9a34c`). Confirmar en SonarCloud sobre `main` |
+| D-22 | Mayor (propuesta) | **El paso de Newman del CI daba verde sin informar resultados.** Reproducción: CI de `6405ff6` | El comando decía `newman runapp/...`, sin espacio, desde `eb5d736` (14/11) | Comando corregido en `f796da2` (28/11); desde entonces el CI informa 207 solicitudes y 227 aserciones, 0 fallidas |
+| D-23 | Menor (propuesta) | **Contrato:** 5 de 896 respuestas de `GET /api/v1/productos` no cumplían el OpenAPI (Schemathesis, CI de `v1.0-testing`). Se reprodujo creando un producto sin marca: se devolvía `brand: null`. Además, en el panel, guardar la edición de un producto sin marca fallaba (hallado al revisar el código) | La marca no es obligatoria, pero el OpenAPI la declaraba como texto no nulo y el panel la usaba sin comprobar | `brand` admite nulo en el OpenAPI y en la tienda (`fd9a34c`); `ProductSchemaTest` y una prueba de `ProductCard`; Schemathesis 902/902 en la rama. El guardado del panel no tiene una prueba propia |
 
 ## Defectos abiertos
 | Sev. | Descripción | Mitigación |
@@ -35,6 +39,7 @@ Todos los defectos de esta tabla los encontraron las propias pruebas o la revisi
 | Menor | `style-src 'unsafe-inline'` en la CSP de la tienda (estilos en línea de React) | ZAP lo marca Medium; aceptado, no ejecuta scripts |
 | Menor | Vulnerabilidades solo de desarrollo en Vite y vitest (`npm audit`: 5; en producción 0) | No llegan al paquete publicado; migrar Vite/vitest a una versión mayor |
 | Menor | Las contraseñas `admin123` y `petshop123` figuran en el historial de Git y en el README como valores de desarrollo, y gitleaks las tiene declaradas como excepción | Son valores de desarrollo documentados, no secretos de producción |
+| Menor (propuesta) | **D-24: Salchi Bot no entiende los montos con punto** («menos de $1.000»): ignora el presupuesto. Lo detectó una prueba nueva sobre `ChatAdvisor`, que hoy no incluye ese caso | Workaround: escribir el monto sin punto («menos de 1000»). Causa: al normalizar el texto, el punto se reemplaza por un espacio antes de buscar el monto |
 
 Máximo admitido: 0 bloqueantes, 0 críticos, 3 mayores con workaround. **Hay 1 mayor abierto, con workaround (cuentas de demostración), y 0 bloqueantes y 0 críticos.**
 
