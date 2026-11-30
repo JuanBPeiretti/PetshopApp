@@ -1,3 +1,4 @@
+# Revisado y firmado por: Juan Peiretti (Backend y API)
 """Concurrencia: ¿se puede vender de más el último producto cuando varias personas compran a la vez?
 
 Crea un producto propio con stock 1, lanza N compras de invitado al mismo tiempo (todas listas para disparar juntas) y exige que:

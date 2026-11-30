@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.jakarta;
 
 import com.petshop.app.controller.ProductController;

@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.repository;
 
 import com.petshop.app.model.OutboxEvent;

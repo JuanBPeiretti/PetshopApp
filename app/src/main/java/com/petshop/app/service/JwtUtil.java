@@ -21,6 +21,7 @@ public class JwtUtil {
     public static final long MAX_ACCESS_TOKEN_MS = 15 * 60 * 1000L;
 
     private static final int MIN_SECRET_BYTES = 32;
+    private static final SecureRandom RANDOM = new SecureRandom();
     private static final Logger LOG = LoggerFactory.getLogger(JwtUtil.class);
 
     private final SecretKey key;
@@ -40,7 +41,7 @@ public class JwtUtil {
     private static byte[] resolveSecret(String secret) {
         if (secret == null || secret.isBlank()) {
             byte[] random = new byte[64];
-            new SecureRandom().nextBytes(random);
+            RANDOM.nextBytes(random);
             LOG.warn("JWT_SECRET no está configurado: se usa un secreto aleatorio solo para esta ejecución "
                     + "(los access tokens dejan de valer al reiniciar). Definí JWT_SECRET para un entorno real.");
             return random;

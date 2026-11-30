@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.service;
 
 import com.petshop.app.model.Product;
@@ -256,6 +257,16 @@ class ChatAdvisorTest {
         assertThat(advice.suggestions()).hasSize(6);
         // tocar una sugerencia (se envía la pregunta tal cual) devuelve su respuesta
         assertThat(advisor.advise(advice.suggestions().get(4), List.of()).reply()).isNotBlank().doesNotContain("Contame");
+    }
+
+    @Test
+    void budgetIsRespectedWithAndWithoutTheCurrencySign() {
+        for (String phrase : List.of("hasta 1000", "hasta $1000", "hasta $ 1000", "menos de $1000", "$ 1000", "1000 pesos")) {
+            List<String> found = ids("un juguete para mi perro, " + phrase);
+
+            assertThat(found).as(phrase).isNotEmpty();
+            assertThat(catalog.stream().filter(p -> found.contains(p.id))).as(phrase).allMatch(p -> p.price <= 1000);
+        }
     }
 
     @Test

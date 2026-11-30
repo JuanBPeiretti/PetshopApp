@@ -15,6 +15,8 @@ import java.util.Set;
 @Component
 public class BrokerCredentials {
 
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     private final String producerUser;
     private final String producerPassword;
     private final String consumerUser;
@@ -54,7 +56,7 @@ public class BrokerCredentials {
 
     private static String randomSecret() {
         byte[] bytes = new byte[24];
-        new SecureRandom().nextBytes(bytes);
+        RANDOM.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 }

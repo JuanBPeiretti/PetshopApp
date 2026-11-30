@@ -21,7 +21,7 @@ Criterios del eje D de la rúbrica (base: OWASP ASVS, API Security Top 10, Ley 2
 | Sin datos personales ni tokens en logs | CUMPLE (sesión de pruebas) | El log del backend tras la sesión de pruebas no contiene ningún JWT, token de MercadoPago ni contraseña (búsqueda por patrón) |
 | Cifrado en tránsito (TLS) | NO VERIFICABLE | En local es HTTP. Render y Vercel sirven HTTPS al publicar; verificar con el sistema publicado |
 | Contraseñas con hash adaptativo | CUMPLE | BCrypt (`DatabaseSeederTest`, `SensitiveDataTest`); la API nunca devuelve la contraseña |
-| Secretos fuera del repositorio | CUMPLE (con valores de desarrollo declarados) | gitleaks sobre todo el historial en cada push. Se declaran como falsos positivos `petshop123` y `admin123` (desarrollo), un test con datos inventados y contraseñas descartables de pruebas viejas |
+| Secretos fuera del repositorio | CUMPLE (con valores de desarrollo declarados) | gitleaks sobre todo el historial en cada push. Se declaran como falsos positivos `petshop123` y `admin123` (desarrollo), un test con datos inventados y contraseñas descartables de pruebas viejas. Otros dos valores viejos del historial se declaran en el [registro de defectos](registro-de-defectos.md) |
 
 ## Alertas Medium de ZAP, una por una
 | Alerta | Dónde | Tratamiento |

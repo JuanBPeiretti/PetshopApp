@@ -82,8 +82,9 @@ export default function AuthScreen() {
           <form onSubmit={handleSubmit} style={styles.form}>
             {mode === "register" && (
               <div style={styles.fieldWrap}>
-                <label style={styles.label}>Nombre</label>
+                <label style={styles.label} htmlFor="auth-name">Nombre</label>
                 <input
+                  id="auth-name"
                   style={styles.input}
                   type="text"
                   value={name}
@@ -94,8 +95,9 @@ export default function AuthScreen() {
             )}
 
             <div style={styles.fieldWrap}>
-              <label style={styles.label}>Email</label>
+              <label style={styles.label} htmlFor="auth-email">Email</label>
               <input
+                id="auth-email"
                 style={styles.input}
                 type="email"
                 value={email}
@@ -105,8 +107,9 @@ export default function AuthScreen() {
             </div>
 
             <div style={styles.fieldWrap}>
-              <label style={styles.label}>Contraseña</label>
+              <label style={styles.label} htmlFor="auth-password">Contraseña</label>
               <input
+                id="auth-password"
                 style={styles.input}
                 type="password"
                 value={password}

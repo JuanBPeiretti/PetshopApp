@@ -1,3 +1,4 @@
+# Revisado y firmado por: Juan Peiretti (Backend y API)
 """Demostración en vivo de la 2.ª entrega: control de acceso por rol (401/403) y patrón State de la venta (409).
 
 Con el backend en ejecución:

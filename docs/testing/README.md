@@ -8,7 +8,7 @@ Cada archivo se escribió con los resultados reales de las corridas del CI (`.gi
 | 2. Matriz de trazabilidad | [matriz-de-trazabilidad.md](matriz-de-trazabilidad.md) | Lista (24 HU y 98 casos; **los IDs de HU son provisorios**: alinear con la lista del 03/11 y con Jira) |
 | 3. Especificación de casos | [historias-y-casos-gherkin.md](historias-y-casos-gherkin.md) | Lista (Gherkin; los casos automatizados están en `app/src/test`, `app/src/app/e2e` y `app/tests-api`) |
 | 4. Informe de ejecución | [informe-de-ejecucion.md](informe-de-ejecucion.md) | Listo (falta la captura del Quality Gate de SonarCloud) |
-| 5. Registro de defectos | [registro-de-defectos.md](registro-de-defectos.md) | Listo (19 defectos cerrados y 8 abiertos declarados; falta vincular los IDs de Jira) |
+| 5. Registro de defectos | [registro-de-defectos.md](registro-de-defectos.md) | Listo (23 defectos cerrados y 9 abiertos declarados; falta vincular los IDs del tablero) |
 | 6. Informe de seguridad | [informe-de-seguridad.md](informe-de-seguridad.md) | Listo |
 | 7. Declaración y plan de IA | [declaracion-de-ia.md](declaracion-de-ia.md) | Listo (cada integrante debe revisarla y firmar sus tests) |
 | 8. Lecciones aprendidas | al final de [registro-de-defectos.md](registro-de-defectos.md) | Listo |

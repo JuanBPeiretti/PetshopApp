@@ -7,7 +7,8 @@ export type Category = {
 export type Product = {
   id: string;
   name: string;
-  brand: string;
+  /** La API acepta productos sin marca. */
+  brand: string | null;
   price: number;
   oldPrice?: number | null;
   rating: number;

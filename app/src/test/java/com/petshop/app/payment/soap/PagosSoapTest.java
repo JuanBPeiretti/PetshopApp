@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.payment.soap;
 
 import com.petshop.app.payment.AuthResult;

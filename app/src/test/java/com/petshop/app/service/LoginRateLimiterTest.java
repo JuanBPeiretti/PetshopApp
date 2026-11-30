@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.service;
 
 import org.junit.jupiter.api.BeforeEach;

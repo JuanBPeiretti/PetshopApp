@@ -483,7 +483,7 @@ export function AdminDashboardScreen({ authToken, categories, currentUserId, sit
     setProductForm({
       id: product.id,
       name: product.name,
-      brand: product.brand,
+      brand: product.brand ?? "",
       price: String(product.price),
       oldPrice: product.oldPrice != null ? String(product.oldPrice) : "",
       rating: String(product.rating),

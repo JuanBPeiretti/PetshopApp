@@ -627,6 +627,15 @@
   animation: roulette-fade 0.2s ease both;
 }
 
+.roulette-dismiss {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
 .roulette-modal {
   position: relative;
   width: min(430px, 100%);

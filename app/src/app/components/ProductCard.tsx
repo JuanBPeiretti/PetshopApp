@@ -28,8 +28,10 @@ export function ProductCard({ product, isAdmin, wishlist, onToggleWishlist, onAd
 
   return (
     <article className="product-card">
-      <div className="product-image-wrap product-clickable" onClick={() => onOpenProduct(product.id)}>
-        <img src={product.imageUrl || PLACEHOLDER_IMAGE} onError={handleImageError} alt={product.name || "Producto sin nombre"} loading="lazy" />
+      <div className="product-image-wrap">
+        <button type="button" className="product-image-btn" onClick={() => onOpenProduct(product.id)}>
+          <img src={product.imageUrl || PLACEHOLDER_IMAGE} onError={handleImageError} alt={product.name || "Producto sin nombre"} loading="lazy" />
+        </button>
         <div className="product-tags">
           {product.badge ? <span className="product-badge">{product.badge}</span> : null}
           {discount > 0 ? <span className="discount-tag">-{discount}%</span> : null}
@@ -38,10 +40,7 @@ export function ProductCard({ product, isAdmin, wishlist, onToggleWishlist, onAd
         {!isAdmin ? (
           <button
             className={favorite ? "wishlist-heart active" : "wishlist-heart"}
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleWishlist(product.id);
-            }}
+            onClick={() => onToggleWishlist(product.id)}
             aria-label={favorite ? "Quitar de favoritos" : "Agregar a favoritos"}
             aria-pressed={favorite}
           >

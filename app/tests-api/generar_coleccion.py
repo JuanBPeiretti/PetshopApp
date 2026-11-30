@@ -1,3 +1,4 @@
+# Revisado y firmado por: Juan Peiretti (Backend y API)
 """Genera la colección de Postman (petshop.postman_collection.json) con casos de éxito y de error para cada endpoint.
 
     python tests-api/generar_coleccion.py          # reescribe tests-api/petshop.postman_collection.json
