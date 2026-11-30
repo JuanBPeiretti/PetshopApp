@@ -106,6 +106,10 @@ stock, JWT con roles y timeout con fallback del pago.
 | `PUBLIC_API_URL` | Dirección pública del backend (por ejemplo `https://mi-api.onrender.com`), para que MercadoPago avise los pagos (webhook). | Vacío: sin webhook; igual se confirma al volver y con el worker. |
 | `SIMULATED_PAYMENTS` | `false` apaga los medios de prueba (tarjeta aprobada/rechazada…). **Ponelo en `false` en producción**: la pasarela simulada aprueba cualquier cosa. | `true` |
 | `MP_PENDING_EXPIRY_MINUTES` | Minutos que un pedido espera el pago antes de cancelarse y liberar el stock. | `30` |
+| `MAIL_USERNAME` / `MAIL_PASSWORD` | Cuenta que envía los emails y su clave (**secreta**). Con Gmail es una [contraseña de aplicación](https://myaccount.google.com/apppasswords), no la de la cuenta. | Vacías: no se envía nada; el mensaje queda en `outbox/`. |
+| `MAIL_HOST` / `MAIL_PORT` | Servidor SMTP (con STARTTLS). | `smtp.gmail.com` / `587` |
+| `MAIL_FROM` | Remitente de los emails. | El valor de `MAIL_USERNAME` |
+| `MAIL_STARTTLS` | Exige conexión cifrada. Solo `false` contra un servidor de pruebas local. | `true` |
 | `GOOGLE_CLIENT_ID` | Client ID de Google para "Continuar con Google" (es público). Vacío = el botón no se muestra. | El de este proyecto (ver abajo). |
 | `CORS_ALLOWED_ORIGINS` | Direcciones del frontend que pueden llamar a la API, separadas por coma (por ejemplo `https://mi-tienda.vercel.app`). | `http://localhost:5173,http://localhost:4173` |
 | `ADMIN_PASSWORD` | Contraseña con la que se crea al administrador (`admin@petshop.com`) la primera vez que arranca. **Definila en producción.** | `admin123` (solo desarrollo) |
@@ -134,7 +138,10 @@ Para probarlo:
 1. En [MercadoPago Developers](https://www.mercadopago.com.ar/developers) creá una aplicación y copiá el **Access Token de prueba**
    (`TEST-...`). Definilo como variable de entorno `MP_ACCESS_TOKEN` (nunca en el código ni en el chat).
 2. Creá dos usuarios de prueba (comprador y vendedor) desde el mismo panel y pagá con el comprador de prueba.
-3. En local no hace falta el webhook: al volver a la tienda y por el proceso de pendientes el pago se confirma igual. En un
+3. MercadoPago solo devuelve al cliente automáticamente a una dirección `https`. Con Docker Compose ya está resuelto (servicio
+   `retorno-pago`, en `https://localhost:5443`): abrila **una vez** y aceptá el certificado local. Sin Docker, hay que tocar
+   "Volver al sitio".
+4. En local no hace falta el webhook: al volver a la tienda y por el proceso de pendientes el pago se confirma igual. En un
    servidor público, definí `PUBLIC_API_URL` para que MercadoPago también avise.
 
 ## Ingreso con Google
@@ -157,6 +164,6 @@ Mientras la pantalla de consentimiento esté en modo "Prueba", solo pueden ingre
 - **Backend (Render, Railway, etc.).** Hay un `Dockerfile` en `app/` (en Render: lenguaje Docker, carpeta raíz `app`). Definí
   `JWT_SECRET`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y `CORS_ALLOWED_ORIGINS` con la dirección del frontend. La plataforma
   define `PORT` y la app lo respeta. Sin Docker: `./mvnw.cmd package` y `java -jar target/app-0.0.1-SNAPSHOT.jar` con Java 21.
-- Los emails (por ejemplo, el código para recuperar la contraseña) hoy se guardan como archivos en la carpeta `outbox/`: es un
-  envío simulado. Para producción hay que reemplazarlo por un envío real.
+- El código para recuperar la contraseña se envía por email si se definen `MAIL_USERNAME` y `MAIL_PASSWORD`; si no, queda como
+  archivo en `outbox/`. Los demás avisos (bienvenida, pedidos) siguen siendo simulados.
 - Las imágenes que sube el administrador se guardan en `app/uploads/`: en un servicio con disco efímero se pierden al reiniciar.

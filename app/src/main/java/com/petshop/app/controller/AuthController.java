@@ -28,6 +28,8 @@ import java.util.UUID;
 public class AuthController {
 
     private static final long RESET_TOKEN_MINUTES = 15;
+    /** Espera mínima entre dos códigos para el mismo email: evita que usen la tienda para llenarle la casilla a alguien. */
+    private static final long RESET_RESEND_SECONDS = 60;
     private static final String GOOGLE = "GOOGLE";
 
     private final JwtUtil jwtUtil;
@@ -262,8 +264,11 @@ public class AuthController {
 
         if (email != null && !email.isEmpty()) {
             userRepository.findByEmail(email).ifPresent(user -> {
-                String token = TokenHasher.newToken();
                 long expiry = System.currentTimeMillis() + (RESET_TOKEN_MINUTES * 60 * 1000);
+                if (resetTokenRepository.existsByEmailAndExpiryEpochMillisGreaterThan(user.email, expiry - RESET_RESEND_SECONDS * 1000)) {
+                    return; // ya se le mandó uno hace instantes
+                }
+                String token = TokenHasher.newToken();
                 resetTokenRepository.save(new ResetToken(TokenHasher.hash(token), user.email, expiry));
                 notificationService.sendSecret(user.email, "Recuperación de contraseña",
                         "Tu código para restablecer la contraseña es: " + token
