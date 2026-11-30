@@ -265,8 +265,12 @@ label > span:first-child {
   display: inline-block;
   font-size: 0.82rem;
   font-weight: 800;
-  color: var(--success);
+  color: #14532d;
   margin-top: 2px;
+}
+
+.theme-dark .savings-note {
+  color: #86efac;
 }
 
 .product-badge {
