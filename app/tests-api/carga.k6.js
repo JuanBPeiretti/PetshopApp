@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 // Prueba de carga con k6: 50 usuarios concurrentes durante 5 minutos sobre los 3 endpoints críticos de la tienda.
 //
 //   catálogo  GET  /api/products        (lo que ve cualquiera que entra a la tienda)

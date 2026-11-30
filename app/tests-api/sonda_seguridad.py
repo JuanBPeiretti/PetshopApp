@@ -1,3 +1,4 @@
+# Revisado y firmado por: Juan Peiretti (Backend y API)
 """Sonda de seguridad y resiliencia de la API (rúbrica de testing, eje D y parte del C).
 
 Ataca un backend EN EJECUCIÓN (por defecto http://localhost:8080, levantado con `docker compose up` o `mvnw spring-boot:run`)

@@ -1,3 +1,4 @@
+/** Revisado y firmado por: Juan Peiretti (Backend y API) */
 package com.petshop.app.model;
 
 import io.swagger.v3.core.converter.ModelConverters;

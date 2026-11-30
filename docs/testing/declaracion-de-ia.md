@@ -37,3 +37,5 @@ Salchi Bot **no usa un modelo de lenguaje**: es determinista (`ChatAdvisor` y `F
 | --- | --- | --- |
 | Frontend (unitarias y componentes) | `app/src/app/test/**` (23 archivos: routing, validaciones de checkout, pantallas de tienda, carrito, ruleta, Salchi Bot y admin) | Marco Gillone |
 | End-to-End, responsive y accesibilidad | `app/src/app/e2e/**` (4 specs: compra, administración/ayuda, responsive + axe-core WCAG 2.2 AA y CSP en navegador) | Marco Gillone |
+| Backend (unitarias, de componente y de integración) | `app/src/test/**` (53 archivos: controladores, servicios, pagos, seguridad, configuración, modelo y repositorios con MySQL real) | Juan Peiretti |
+| API, carga y seguridad | `app/tests-api/**` (sonda de seguridad, concurrencia de stock, carga con k6, demo y generador de la colección Postman) | Juan Peiretti |
